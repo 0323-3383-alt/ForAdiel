@@ -232,8 +232,6 @@
       }
     }
 
-    updateCounter();
-    setInterval(updateCounter, 60000);
   </script>
 </body>
 </html>
