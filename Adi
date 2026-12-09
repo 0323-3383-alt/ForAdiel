@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <style>
+    :root {
+      --bg: #fff5f7;
+      --card: #ffffff;
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #ffe4e6 0%, #fff1f2 50%, #fce7f3 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 680px;
+      width: 100%;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.08);
+      text-align: center;
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      color: #881337;
+    }
+
+    .letter {
+      line-height: 1.7;
+      font-size: 1.05rem;
+      text-align: left;
+      color: #374151;
+    }
+
+    .reasons-box {
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--primary);
+      margin: 1rem 0;
+      padding: 0 1rem;
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.6rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .counter-item {
+      background: #fff1f2;
+      padding: 1rem;
+      border-radius: 14px;
+    }
+
+    .counter-number {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .counter-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Hey, Beautiful ❤️</h1>
+      <p class="subtitle">A little corner of the internet made just for you.</p>
+    </header>
+
+    <!-- Love Note Section -->
+    <section class="card">
+      <h2>A Note For You</h2>
+      <p class="letter">
+        I wanted to make something special just to remind you how much you mean to me. 
+        Every day with you feels brighter, happier, and more meaningful. Thank you for 
+        your laugh, your kindness, and for simply being you. I'm so lucky to have you in my life.
+      </p>
+    </section>
+
+    <!-- Interactive Reasons Generator -->
+    <section class="card">
+      <h2>Why I Love You</h2>
+      <div class="reasons-box" id="reasonDisplay">
+        Click the button below to find out...
+      </div>
+      <button onclick="showNewReason()">Tell Me Why ✨</button>
+    </section>
+
+    <!-- Relationship Counter -->
+    <section class="card">
+      <h2>Time Together</h2>
+      <p style="color: var(--muted); font-size: 0.9rem;">Counting every moment since we started</p>
+      <div class="counter-grid">
+        <div class="counter-item">
+          <div class="counter-number" id="days">0</div>
+          <div class="counter-label">Days</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-number" id="hours">0</div>
+          <div class="counter-label">Hours</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-number" id="minutes">0</div>
+          <div class="counter-label">Minutes</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with ❤️ just for you
+    </footer>
+  </div>
+
+  <script>
+    // 1. Customize your list of reasons here
+    const reasons = [
+      "Your smile instantly makes my worst days better.",
+      "The way your eyes light up when you talk about things you love.",
+      "How safe and at home I feel whenever I'm with you.",
+      "Your sense of humor and the way we laugh together.",
+      "How thoughtful and caring you are toward everyone around you.",
+      "Every little adventure we go on, even just running errands."
+    ];
+
+    let lastIndex = -1;
+
+    function showNewReason() {
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * reasons.length);
+      } while (randomIndex === lastIndex && reasons.length > 1);
+      
+      lastIndex = randomIndex;
+      document.getElementById("reasonDisplay").textContent = `"${reasons[randomIndex]}"`;
+    }
+
+    // 2. Customize your anniversary / start date here (YYYY-MM-DD)
+    const startDate = new Date("2025-01-01T00:00:00");
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours;
+        document.getElementById("minutes").textContent = minutes;
+      }
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 60000);
+  </script>
+</body>
+</html>
